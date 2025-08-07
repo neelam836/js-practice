@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game</title>
+  <style>
+    body {
+       font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #f0f0f0; margin: 0; }
+    .game-board { display: grid; grid-template-columns: repeat(4, 100px); gap: 10px; margin-top: 20px; }
+    .card {
+      width: 100px; height: 100px; background: #2d89ef; display: flex;
+      align-items: center; justify-content: center; font-size: 2rem; color: white;
+      border-radius: 8px; cursor: pointer; user-select: none;
+    }
+    .card.flipped { background: #f9f9f9; color: #2d89ef; cursor: default; }
+    .card.matched { background: #2ecc71; color: white; }
+    .message { font-size: 1.5rem; margin-bottom: 10px; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="message" id="message">Match all the pairs!</div>
+  <div class="game-board" id="gameBoard"></div>
+
+  <script>
+    const symbols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    let cards = [...symbols, ...symbols];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matchedPairs = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function createBoard() {
+      const board = document.getElementById('gameBoard');
+      board.innerHTML = '';
+      shuffle(cards).forEach((symbol, index) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.symbol = symbol;
+        card.dataset.index = index;
+        card.innerHTML = '?';
+        card.addEventListener('click', flipCard);
+        board.appendChild(card);
+      });
+    }
+
+    function flipCard(e) {
+      if (lockBoard) return;
+      const clickedCard = e.target;
+      if (clickedCard === firstCard || clickedCard.classList.contains('matched')) return;
+
+      clickedCard.classList.add('flipped');
+      clickedCard.textContent = clickedCard.dataset.symbol;
+
+      if (!firstCard) {
+        firstCard = clickedCard;
+        return;
+      }
+
+      secondCard = clickedCard;
+      lockBoard = true;
+
+      if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        matchedPairs++;
+        if (matchedPairs === symbols.length) {
+          document.getElementById('message').textContent = '🎉 You matched all pairs!';
+        }
+        resetTurn();
+      } else {
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          firstCard.textContent = '?';
+          secondCard.textContent = '?';
+          resetTurn();
+        }, 1000);
+      }
+    }
+
+    function resetTurn() {
+      [firstCard, secondCard] = [null, null];
+      lockBoard = false;
+    }
+
+    createBoard();
+  </script>
+</body>
+</html>

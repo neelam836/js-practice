@@ -1,0 +1,303 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whack-a-Mole</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fdf6e3;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h2 { margin-bottom: 10px; }
+    #score { font-size: 1.2rem; margin: 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+    }
+    .hole {
+      width: 100px;
+      height: 100px;
+      background: #8bc34a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mole {
+      background: #ff5722 !important;
+      color: white;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #3f51b5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h2>Whack-a-Mole 🐹</h2>
+  <div id="score">Score: 0</div>
+  <div class="grid" id="grid"></div>
+  <button onclick="startGame()">Start Game</button>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+    let currentMole;
+    let gameInterval;
+
+    function createGrid() {
+      for (let i = 0; i < 9; i++) {
+        const hole = document.createElement('div');
+        hole.classList.add('hole');
+        hole.dataset.index = i;
+        hole.addEventListener('click', () => whackMole(i));
+        grid.appendChild(hole);
+      }
+    }
+
+    function whackMole(index) {
+      if (index === currentMole) {
+        score++;
+        scoreDisplay.textContent = `Score: ${score}`;
+        currentMole = null;
+      }
+    }
+
+    function randomMole() {
+      const holes = document.querySelectorAll('.hole');
+      holes.forEach(hole => hole.classList.remove('mole'));
+      const index = Math.floor(Math.random() * 9);
+      holes[index].classList.add('mole');
+      currentMole = index;
+    }
+
+    function startGame() {
+      score = 0;
+      scoreDisplay.textContent = 'Score: 0';
+      randomMole();
+      clearInterval(gameInterval);
+      gameInterval = setInterval(randomMole, 800);
+      setTimeout(() => {
+        clearInterval(gameInterval);
+        alert(`⏰ Time's up! Your final score is ${score}`);
+      }, 15000); // 15 seconds
+    }
+
+    createGrid();
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whack-a-Mole</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdf6e3;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    #score, #timer, #highScore {
+      font-size: 1.1rem;
+      margin: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .hole {
+      width: 100px;
+      height: 100px;
+      background: #8bc34a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .hole.hit {
+      animation: hit 0.2s ease;
+    }
+
+    @keyframes hit {
+      0% { transform: scale(1); background-color: #4caf50; }
+      50% { transform: scale(1.2); background-color: #388e3c; }
+      100% { transform: scale(1); background-color: #8bc34a; }
+    }
+
+    .mole {
+      background: #ff5722 !important;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #3f51b5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .end-message {
+      position: absolute;
+      top: 40%;
+      background: #ffffffdd;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      display: none;
+      text-align: center;
+    }
+
+    .end-message.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h2>Whack-a-Mole 🐹</h2>
+  <div id="score">Score: 0</div>
+  <div id="highScore">High Score: 0</div>
+  <div id="timer">Time: 15s</div>
+
+  <div class="grid" id="grid"></div>
+  <button onclick="startGame()">Start Game</button>
+
+  <div class="end-message" id="endMessage"></div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const scoreDisplay = document.getElementById('score');
+    const highScoreDisplay = document.getElementById('highScore');
+    const timerDisplay = document.getElementById('timer');
+    const endMessage = document.getElementById('endMessage');
+
+    let score = 0;
+    let highScore = 0;
+    let currentMole = null;
+    let gameInterval, countdownInterval;
+    let gameActive = false;
+
+    const moleSound = new Audio("https://www.soundjay.com/button/sounds/button-3.mp3");
+
+    function createGrid() {
+      for (let i = 0; i < 9; i++) {
+        const hole = document.createElement('div');
+        hole.classList.add('hole');
+        hole.dataset.index = i;
+        hole.addEventListener('click', () => whackMole(i));
+        grid.appendChild(hole);
+      }
+    }
+
+    function whackMole(index) {
+      if (!gameActive) return;
+      const hole = document.querySelectorAll('.hole')[index];
+
+      if (index === currentMole) {
+        score++;
+        moleSound.play();
+        hole.classList.add("hit");
+        setTimeout(() => hole.classList.remove("hit"), 200);
+        currentMole = null;
+        scoreDisplay.textContent = `Score: ${score}`;
+      }
+    }
+
+    function randomMole() {
+      const holes = document.querySelectorAll('.hole');
+      holes.forEach(hole => hole.classList.remove('mole'));
+      const index = Math.floor(Math.random() * 9);
+      holes[index].classList.add('mole');
+      currentMole = index;
+    }
+
+    function startGame() {
+      score = 0;
+      currentMole = null;
+      gameActive = true;
+      scoreDisplay.textContent = 'Score: 0';
+      timerDisplay.textContent = 'Time: 15s';
+      endMessage.classList.remove("show");
+
+      clearInterval(gameInterval);
+      clearInterval(countdownInterval);
+
+      let timeLeft = 15;
+      countdownInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `Time: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+
+      gameInterval = setInterval(randomMole, 800);
+    }
+
+    function endGame() {
+      clearInterval(gameInterval);
+      clearInterval(countdownInterval);
+      gameActive = false;
+      document.querySelectorAll('.hole').forEach(h => h.classList.remove('mole'));
+
+      if (score > highScore) {
+        highScore = score;
+        highScoreDisplay.textContent = `High Score: ${highScore}`;
+      }
+
+      endMessage.textContent = `⏰ Time's up! Your final score is ${score}`;
+      endMessage.classList.add("show");
+    }
+
+    createGrid();
+  </script>
+</body>
+</html>

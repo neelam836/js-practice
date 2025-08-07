@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pattern Printer</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    textarea {
+      width: 100%;
+      height: 250px;
+      margin-top: 10px;
+      white-space: pre;
+    }
+    label, select, input {
+      margin: 10px 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>✨ Print Patterns with JavaScript</h2>
+
+  <label for="rows">Enter number of rows:</label>
+  <input type="number" id="rows" min="1" value="5" />
+
+  <label for="pattern">Choose a pattern:</label>
+  <select id="pattern">
+    <option value="triangle">Right-Angled Triangle</option>
+    <option value="inverted">Inverted Triangle</option>
+    <option value="pyramid">Pyramid</option>
+    <option value="numbers">Number Triangle</option>
+    <option value="palindromic">Palindromic Number Triangle</option>
+  </select>
+
+  <button onclick="printPattern()">Print</button>
+
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    function printPattern() {
+      const rows = parseInt(document.getElementById("rows").value);
+      const pattern = document.getElementById("pattern").value;
+      let result = '';
+
+      switch (pattern) {
+        case 'triangle':
+          for (let i = 1; i <= rows; i++) {
+            result += '*'.repeat(i) + '\n';
+          }
+          break;
+
+        case 'inverted':
+          for (let i = rows; i >= 1; i--) {
+            result += '*'.repeat(i) + '\n';
+          }
+          break;
+
+        case 'pyramid':
+          for (let i = 1; i <= rows; i++) {
+            result += ' '.repeat(rows - i);
+            result += '*'.repeat(2 * i - 1) + '\n';
+          }
+          break;
+
+        case 'numbers':
+          for (let i = 1; i <= rows; i++) {
+            for (let j = 1; j <= i; j++) {
+              result += j;
+            }
+            result += '\n';
+          }
+          break;
+
+        case 'palindromic':
+          for (let i = 1; i <= rows; i++) {
+            result += ' '.repeat(rows - i);
+            for (let j = 1; j <= i; j++) {
+              result += j;
+            }
+            for (let j = i - 1; j >= 1; j--) {
+              result += j;
+            }
+            result += '\n';
+          }
+          break;
+
+        default:
+          result = 'Unknown pattern.';
+      }
+
+      document.getElementById("output").value = result;
+    }
+  </script>
+
+</body>
+</html>

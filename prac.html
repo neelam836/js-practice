@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+  <div class="w-full h-screen bg-black text-white">output :
+    <pre id="output" style="padding: 20px;"> </pre>
+  </div>
+
+  <script>
+    let output = "";
+
+    let hold = 1;
+    for (let i = 1; i < 4; i++) {
+      let str = "";
+      for (let j = 1; j < 4; j++) {
+        str += `${hold} `;
+        hold++;
+      }
+      console.log(str);
+      output += str + "\n";
+    }
+
+    const aj = [1, 2, 3, 4, 5, 6];
+    for (let i = aj.length - 1; i >= 0; i--) {
+      console.log(aj[i]);
+      output += aj[i] + "\n";
+    }
+
+    document.getElementById("output").textContent = output;
+  </script>
+</body>
+</html>
